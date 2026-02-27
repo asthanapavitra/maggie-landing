@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maggie Premium Reveal - Refined Glow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.glow-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 260px;
+  border-radius: 25px;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0; 
+  z-index: 15;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+.glow-box::before {
+  content: "";
+  position: absolute;
+  width: 200%; 
+  height: 200%;
+  background: conic-gradient(
+    transparent, 
+    #ffd600, 
+    #ffea00, 
+    #ffd600, 
+    transparent 15%
+  );
+  animation: rotateGlow 5s linear infinite;
+}
+.glow-box::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #111; 
+  border-radius: 22px;
+  z-index: 1;
+  transition: background 0.6s ease;
+}
+
+.glow-box.is-hero::after {
+  background: #ffd600;
+}
+
+@keyframes rotateGlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+.inner-logo {
+  width: 150px;
+  z-index: 10;
+  position: absolute;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  opacity: 0;
+  pointer-events: none; 
+}
+
+.text {
+  width: 45%;
+}
+
+.text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  color: #000;
+  margin-bottom: 15px;
+  line-height: 1.1;
+}
+
+.text p {
+  color: #222;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.text button {
+  margin-top: 25px;
+  padding: 16px 35px;
+  border: none;
+  border-radius: 50px;
+  background: #000;
+  color: #ffd600;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+.bowl {
+  position: absolute;
+  width: 580px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.3);
+  z-index: 20;
+  opacity: 0;
+  filter: drop-shadow(0 40px 50px rgba(0,0,0,0.6));
+  pointer-events: none;
+}
+
+
+.hero-state {
+  filter: drop-shadow(0 0 2px #fff) 
+          drop-shadow(0 0 8px #ffd600) 
+          drop-shadow(0 0 15px rgba(255, 214, 0, 0.4));
+  transition: filter 1s ease-in-out;
+}
+
+</style>
+</head>
+<body>
+
+<img src="maggie-bowl.png" class="bowl" id="bowl">
+
+<div class="glow-box" id="morphBox">
+  <img src="maggie-logo.png" class="inner-logo" id="innerLogo">
+  
+  <div class="hero-content" id="heroContent">
+    <div class="text">
+      <h1>Maggie <br>Magic Masala</h1>
+      <p>Instant cravings satisfied in just 2 minutes. The taste that brings everyone together.</p>
+      <button>Order Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.to("#morphBox", {
+  opacity: 1,
+  duration: 1
+})
+
+
+.to("#bowl", {
+  opacity: 1,
+  scale: 1,
+  duration: 2,
+  ease: "expo.out"
+}, "+=0.2")
+
+.to("#morphBox", {
+  width: "70vw",
+  height: "75vh",
+  borderRadius: "35px",
+  duration: 1.5,
+  ease: "expo.inOut",
+  onStart: () => {
+    
+    const box = document.getElementById("morphBox");
+    box.classList.add("is-hero");
+    box.classList.add("hero-state");
+  }
+}, "-=1.5") 
+
+
+.to("#innerLogo", { 
+  opacity: 0, 
+  duration: 0.5 
+}, "-=1.2")
+
+.to("#heroContent", { 
+  opacity: 1, 
+  pointerEvents: "auto",
+  duration: 0.8 
+}, "-=0.5")
+
+
+.to("#bowl", {
+  x: "15vw", 
+  scale: 0.85,
+  duration: 1.3,
+  ease: "power4.inOut"
+}, "-=1.3");
+
+
+document.body.addEventListener("click", () => {
+  if (tl.progress() === 1) {
+    tl.restart();
+  } else {
+    tl.play();
+  }
+});
+</script>
+
+</body>
+</html>
